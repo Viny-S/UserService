@@ -1,0 +1,11 @@
+groups:
+  - name: self-healing-alerts
+    rules:
+      - alert: UserServiceDown
+        expr: up{job="user-service"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "User Service is down"
+          description: "The User Service has stopped responding on /actuator/prometheus for more than 10 seconds."

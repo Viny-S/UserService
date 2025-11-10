@@ -1,0 +1,7 @@
+route:
+  receiver: 'self-heal'
+
+receivers:
+  - name: 'self-heal'
+    webhook_configs:
+      - url: 'http://healer:5001/'
